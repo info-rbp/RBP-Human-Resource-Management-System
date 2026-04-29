@@ -4375,8 +4375,8 @@ msgstr "Дополнительная стоимость"
 
 #. Label of a Desktop Icon
 #: frontend/src/components/BaseLayout.vue:9 hrms/desktop_icon/frappe_hr.json
-msgid "Frappe HR"
-msgstr "Frappe HR"
+msgid "RBP HRMS"
+msgstr "RBP HRMS"
 
 #. Label of the from_amount (Currency) field in DocType 'Taxable Salary Slab'
 #: hrms/payroll/doctype/taxable_salary_slab/taxable_salary_slab.json
@@ -5049,8 +5049,8 @@ msgid "If set, the job opening will be closed automatically after this date"
 msgstr "Если установлено, вакансия будет автоматически закрыта после этой даты"
 
 #: hrms/patches/v15_0/notify_about_loan_app_separation.py:17
-msgid "If you are using loans in salary slips, please install the {0} app from Frappe Cloud Marketplace or GitHub to continue using loan integration with payroll."
-msgstr "Если вы используете займы в расчетных листах, пожалуйста, установите приложение {0} из Frappe Cloud Marketplace или GitHub, чтобы продолжить использование интеграции займов с расчетом зарплаты."
+msgid "If you are using loans in salary slips, please install the {0} app from GitHub to continue using loan integration with payroll."
+msgstr "Если вы используете займы в расчетных листах, пожалуйста, установите приложение {0} из GitHub или GitHub, чтобы продолжить использование интеграции займов с расчетом зарплаты."
 
 #. Label of the upload_attendance_data (Section Break) field in DocType 'Upload
 #. Attendance'
@@ -5220,8 +5220,8 @@ msgstr "Установить"
 
 #: frontend/src/components/InstallPrompt.vue:5
 #: frontend/src/components/InstallPrompt.vue:28
-msgid "Install Frappe HR"
-msgstr "Установить Frappe HR"
+msgid "Install RBP HRMS"
+msgstr "Установить RBP HRMS"
 
 #: hrms/hr/doctype/leave_application/leave_application.py:489
 msgid "Insufficient Balance"
@@ -6405,8 +6405,8 @@ msgid "Login Failed"
 msgstr "Ошибка входа"
 
 #: frontend/src/views/Login.vue:8
-msgid "Login to Frappe HR"
-msgstr "Войти в Frappe HR"
+msgid "Login to RBP HRMS"
+msgstr "Войти в RBP HRMS"
 
 #: frontend/src/components/CheckInPanel.vue:129
 msgid "Longitude: {0}°"

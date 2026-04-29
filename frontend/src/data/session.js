@@ -1,5 +1,7 @@
 import { computed, reactive } from "vue"
-import { createResource, call } from "frappe-ui"
+import { createResource } from "frappe-ui"
+import { getFrappeHeaders } from "@/utils/siteName"
+import { call as frappeCall } from "@/utils/frappeRequest"
 import { userResource } from "./user"
 import { employeeResource } from "./employee"
 import router from "@/router"
@@ -21,6 +23,16 @@ function handleLogin(response) {
 		session.user = sessionUser()
 		router.replace({ path: "/" })
 	}
+}
+
+async function call(method, args, options = {}) {
+	return frappeCall(method, args, {
+		...options,
+		headers: {
+			...getFrappeHeaders(),
+			...(options.headers || {}),
+		},
+	})
 }
 
 export const session = reactive({

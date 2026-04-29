@@ -4375,7 +4375,7 @@ msgstr "Djelimični Trošak"
 
 #. Label of a Desktop Icon
 #: frontend/src/components/BaseLayout.vue:9 hrms/desktop_icon/frappe_hr.json
-msgid "Frappe HR"
+msgid "RBP HRMS"
 msgstr "Personal"
 
 #. Label of the from_amount (Currency) field in DocType 'Taxable Salary Slab'
@@ -5049,8 +5049,8 @@ msgid "If set, the job opening will be closed automatically after this date"
 msgstr "Ako je postavljeno, radno mjesto će se automatski zatvoriti nakon ovog datuma"
 
 #: hrms/patches/v15_0/notify_about_loan_app_separation.py:17
-msgid "If you are using loans in salary slips, please install the {0} app from Frappe Cloud Marketplace or GitHub to continue using loan integration with payroll."
-msgstr "Ako koristite kredite u platnim listama, instalirajte aplikaciju {0} sa Frappe Cloud Marketplace-a ili GitHub-a da nastavite koristiti integraciju kredita s platnim spiskom."
+msgid "If you are using loans in salary slips, please install the {0} app from GitHub to continue using loan integration with payroll."
+msgstr "Ako koristite kredite u platnim listama, instalirajte aplikaciju {0} sa GitHub-a ili GitHub-a da nastavite koristiti integraciju kredita s platnim spiskom."
 
 #. Label of the upload_attendance_data (Section Break) field in DocType 'Upload
 #. Attendance'
@@ -5220,7 +5220,7 @@ msgstr "Instaliraj"
 
 #: frontend/src/components/InstallPrompt.vue:5
 #: frontend/src/components/InstallPrompt.vue:28
-msgid "Install Frappe HR"
+msgid "Install RBP HRMS"
 msgstr "Instaliraj Personal"
 
 #: hrms/hr/doctype/leave_application/leave_application.py:489
@@ -6405,7 +6405,7 @@ msgid "Login Failed"
 msgstr "Prijava nije uspjela"
 
 #: frontend/src/views/Login.vue:8
-msgid "Login to Frappe HR"
+msgid "Login to RBP HRMS"
 msgstr "Prijava na Personal"
 
 #: frontend/src/components/CheckInPanel.vue:129

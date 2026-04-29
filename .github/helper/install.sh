@@ -11,13 +11,16 @@ sudo apt install libcups2-dev redis-server mariadb-client libmariadb-dev
 pip install frappe-bench
 
 githubbranch=${GITHUB_BASE_REF:-${GITHUB_REF##*/}}
-frappeuser=${FRAPPE_USER:-"frappe"}
-frappebranch=${FRAPPE_BRANCH:-$githubbranch}
+frappe_repo_url=${FRAPPE_REPO_URL:-"https://github.com/info-rbp/frappeframework.git"}
+if [ -z "${FRAPPE_REPO_URL:-}" ] && [ -n "${FRAPPE_USER:-}" ]; then
+	frappe_repo_url="https://github.com/${FRAPPE_USER}/frappe"
+fi
+frappebranch=${FRAPPE_BRANCH:-develop}
 erpnextbranch=${ERPNEXT_BRANCH:-$githubbranch}
 paymentsbranch=${PAYMENTS_BRANCH:-${githubbranch%"-hotfix"}}
 lendingbranch="develop"
 
-git clone "https://github.com/${frappeuser}/frappe" --branch "${frappebranch}" --depth 1
+git clone "${frappe_repo_url}" --branch "${frappebranch}" --depth 1
 bench init --skip-assets --frappe-path ~/frappe --python "$(which python)" frappe-bench
 
 mkdir ~/frappe-bench/sites/test_site

@@ -1,0 +1,151 @@
+{
+  "doctype": "DocType",
+  "name": "RBP HRMS Signup",
+  "module": "RBP HRMS Portal",
+  "custom": 1,
+  "autoname": "hash",
+  "fields": [
+    {
+      "fieldname": "company_name",
+      "fieldtype": "Data",
+      "label": "Company Name",
+      "reqd": 1
+    },
+    {
+      "fieldname": "full_name",
+      "fieldtype": "Data",
+      "label": "Full Name",
+      "reqd": 1
+    },
+    {
+      "fieldname": "email",
+      "fieldtype": "Data",
+      "label": "Email",
+      "reqd": 1
+    },
+    {
+      "fieldname": "phone",
+      "fieldtype": "Data",
+      "label": "Phone Number"
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "Draft\nCheckout Created\nActive\nPayment Failed\nCancelled\nProvisioning Failed",
+      "default": "Draft"
+    },
+    {
+      "fieldname": "stripe_customer_id",
+      "fieldtype": "Data",
+      "label": "Stripe Customer ID"
+    },
+    {
+      "fieldname": "stripe_checkout_session_id",
+      "fieldtype": "Data",
+      "label": "Stripe Checkout Session ID"
+    },
+    {
+      "fieldname": "stripe_subscription_id",
+      "fieldtype": "Data",
+      "label": "Stripe Subscription ID"
+    },
+    {
+      "fieldname": "stripe_subscription_status",
+      "fieldtype": "Data",
+      "label": "Stripe Subscription Status"
+    },
+    {
+      "fieldname": "user",
+      "fieldtype": "Link",
+      "options": "User",
+      "label": "User"
+    },
+    {
+      "fieldname": "site_name",
+      "fieldtype": "Data",
+      "label": "Client Site Name",
+      "description": "Generated Frappe tenant site name for the client."
+    },
+    {
+      "fieldname": "site_url",
+      "fieldtype": "Data",
+      "label": "Client Site URL",
+      "description": "Public URL for the provisioned client site."
+    },
+    {
+      "fieldname": "provisioning_status",
+      "fieldtype": "Select",
+      "label": "Provisioning Status",
+      "options": "Not Started\nQueued\nIn Progress\nCompleted\nFailed\nSuspended",
+      "default": "Not Started"
+    },
+    {
+      "fieldname": "provisioning_started_on",
+      "fieldtype": "Datetime",
+      "label": "Provisioning Started On"
+    },
+    {
+      "fieldname": "provisioning_completed_on",
+      "fieldtype": "Datetime",
+      "label": "Provisioning Completed On"
+    },
+    {
+      "fieldname": "provisioning_error",
+      "fieldtype": "Text",
+      "label": "Provisioning Error"
+    },
+    {
+      "fieldname": "admin_user_created",
+      "fieldtype": "Check",
+      "label": "Client Admin Created",
+      "default": 0
+    },
+    {
+      "fieldname": "client_admin_email",
+      "fieldtype": "Data",
+      "label": "Client Admin Email"
+    },
+    {
+      "fieldname": "subscription_required_for_access",
+      "fieldtype": "Check",
+      "label": "Subscription Required for Access",
+      "default": 1,
+      "description": "When enabled, tenant site access is conditioned on an active subscription."
+    },
+    {
+      "fieldname": "created_on",
+      "fieldtype": "Datetime",
+      "label": "Created On"
+    },
+    {
+      "fieldname": "created_on",
+      "fieldtype": "Datetime",
+      "label": "Created On"
+    },
+    {
+      "fieldname": "activated_on",
+      "fieldtype": "Datetime",
+      "label": "Activated On"
+    },
+    {
+      "fieldname": "cancelled_on",
+      "fieldtype": "Datetime",
+      "label": "Cancelled On"
+    },
+    {
+      "fieldname": "last_webhook_event",
+      "fieldtype": "Data",
+      "label": "Last Webhook Event"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ]
+}

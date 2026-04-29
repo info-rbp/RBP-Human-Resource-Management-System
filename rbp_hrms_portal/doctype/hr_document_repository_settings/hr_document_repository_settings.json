@@ -1,0 +1,77 @@
+{
+  "doctype": "DocType",
+  "name": "HR Document Repository Settings",
+  "module": "RBP HRMS Portal",
+  "custom": 1,
+  "issingle": 1,
+  "fields": [
+    {
+      "fieldname": "enable_document_repository",
+      "fieldtype": "Check",
+      "label": "Enable Document Repository",
+      "default": 1
+    },
+    {
+      "fieldname": "default_confidentiality_level",
+      "fieldtype": "Select",
+      "label": "Default Confidentiality Level",
+      "options": "Public\nInternal\nHR Only\nPayroll Only\nManager Only",
+      "default": "Internal"
+    },
+    {
+      "fieldname": "default_reminder_days",
+      "fieldtype": "MultiSelect",
+      "label": "Default Reminder Days",
+      "options": "30\n14\n7\n0",
+      "default": "30,14,7,0",
+      "description": "Reminder intervals in days before expiry."
+    },
+    {
+      "fieldname": "enable_expiry_reminders",
+      "fieldtype": "Check",
+      "label": "Enable Expiry Reminders",
+      "default": 1
+    },
+    {
+      "fieldname": "enable_acknowledgements",
+      "fieldtype": "Check",
+      "label": "Enable Acknowledgements",
+      "default": 1
+    },
+    {
+      "fieldname": "allow_employee_uploads",
+      "fieldtype": "Check",
+      "label": "Allow Employee Uploads",
+      "default": 0
+    },
+    {
+      "fieldname": "allowed_file_types",
+      "fieldtype": "Data",
+      "label": "Allowed File Types",
+      "description": "Comma-separated list of permitted file extensions.",
+      "default": "pdf,doc,docx,jpg,png"
+    },
+    {
+      "fieldname": "max_file_size_mb",
+      "fieldtype": "Int",
+      "label": "Max File Size (MB)",
+      "default": 10,
+      "description": "Maximum allowed size for uploaded documents."
+    },
+    {
+      "fieldname": "reminder_email_template",
+      "fieldtype": "Text Editor",
+      "label": "Reminder Email Template",
+      "description": "Email body for expiry reminders. Use placeholders like {{ document_title }}."
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ]
+}

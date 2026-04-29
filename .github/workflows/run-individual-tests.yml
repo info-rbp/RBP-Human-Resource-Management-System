@@ -127,8 +127,8 @@ jobs:
         env:
           DB: mariadb
           TYPE: server
-          FRAPPE_USER: ${{ github.event.inputs.user }}
-          FRAPPE_BRANCH: ${{ github.event.inputs.branch }}
+          FRAPPE_REPO_URL: https://github.com/info-rbp/frappeframework.git
+          FRAPPE_BRANCH: develop
 
       - name: Run Tests
         run: |
@@ -141,4 +141,3 @@ jobs:
           bench --site $site_name install-app hrms
           bench --site $site_name set-config allow_tests true
           bench --site $site_name run-tests --module ${{ matrix.test }} --lightmode
-

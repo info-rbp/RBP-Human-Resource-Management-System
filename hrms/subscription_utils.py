@@ -1,5 +1,3 @@
-import requests
-
 import frappe
 
 STANDARD_ROLES = [
@@ -69,17 +67,12 @@ def subscription_updated(app: str, plan: str):
 		update_erpnext_access()
 
 
-def update_erpnext_access(user_input: dict | None):
+def update_erpnext_access(user_input: dict | None = None):
 	"""
-	Called from hooks after setup wizard completion, ignored if user has no hrms subscription
-	enables erpnext workspaces and roles if user has subscribed to both hrms and erpnext
-	disables erpnext workspaces and roles if user has subscribed to hrms but not erpnext
+	Called from hooks after setup wizard completion.
+	RBP HRMS uses Stripe-backed tenant records for SaaS billing instead of
+	upstream marketplace subscription checks.
 	"""
-	if not frappe.utils.get_url().endswith(".frappehr.com"):
-		return
-
-	update_erpnext_workspaces(True)
-	update_erpnext_roles(True)
 	set_app_logo()
 
 
@@ -121,7 +114,7 @@ def update_erpnext_roles(disable: bool = True):
 
 
 def set_app_logo():
-	frappe.db.set_single_value("Navbar Settings", "app_logo", "/assets/hrms/images/frappe-hr-logo.svg")
+	frappe.db.set_single_value("Navbar Settings", "app_logo", "/assets/hrms/images/rbp-hrms-logo.svg")
 
 
 def get_erpnext_roles() -> set:
@@ -158,23 +151,8 @@ def roles_by_doctype(doctypes: list) -> set:
 
 
 def hide_erpnext() -> bool:
-	hr_subscription = has_subscription(frappe.conf.sk_hrms)
-	erpnext_subscription = has_subscription(frappe.conf.sk_erpnext_smb or frappe.conf.sk_erpnext)
-
-	if not hr_subscription:
-		return False
-
-	if hr_subscription and erpnext_subscription:
-		# subscribed for ERPNext
-		return False
-
-	# no subscription for ERPNext
-	return True
+	return False
 
 
 def has_subscription(secret_key) -> bool:
-	url = f"https://frappecloud.com/api/method/press.api.developer.marketplace.get_subscription_status?secret_key={secret_key}"
-	response = requests.request(method="POST", url=url, timeout=5)
-
-	status = response.json().get("message")
-	return True if status == "Active" else False
+	return False

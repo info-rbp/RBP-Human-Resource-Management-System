@@ -19,6 +19,32 @@
 					</header>
 
 					<div class="flex flex-col gap-5 my-4 w-full p-4">
+						<div
+							v-if="tenantStatus.data?.portal_enabled"
+							class="flex flex-col gap-3 bg-white rounded p-3"
+						>
+							<div class="flex flex-row items-center justify-between gap-3">
+								<div>
+									<div class="text-base font-semibold text-gray-900">{{ __("Billing") }}</div>
+									<div class="text-sm text-gray-600">
+										{{ __("Status") }}: {{ tenantStatus.data.status }}
+									</div>
+								</div>
+								<Button
+									variant="solid"
+									:loading="billingPortal.loading"
+									@click="manageBilling"
+								>
+									{{ __("Manage Billing") }}
+								</Button>
+							</div>
+							<div
+								v-if="tenantStatus.data.status === 'Grace' && tenantStatus.data.grace_ends_on"
+								class="text-sm text-amber-700"
+							>
+								{{ __("Billing grace period ends on {0}", [tenantStatus.data.grace_ends_on]) }}
+							</div>
+						</div>
 						<div class="flex flex-col bg-white rounded">
 							<Switch
 								size="md"
@@ -50,7 +76,7 @@
 <script setup>
 import { IonPage, IonContent } from "@ionic/vue"
 import { useRouter } from "vue-router"
-import { FeatherIcon, Switch, toast, LoadingIndicator } from "frappe-ui"
+import { FeatherIcon, Switch, toast, LoadingIndicator, createResource } from "frappe-ui"
 
 import { computed, inject, ref } from "vue"
 
@@ -62,6 +88,33 @@ const pushNotificationState = ref(
 	window.frappePushNotification?.isNotificationEnabled()
 )
 const isLoading = ref(false)
+
+const tenantStatus = createResource({
+	url: "hrms.saas.billing.get_tenant_status",
+	auto: true,
+})
+
+const billingPortal = createResource({
+	url: "hrms.saas.billing.create_portal_session",
+	onSuccess(data) {
+		if (data?.portal_url) {
+			window.location.href = data.portal_url
+		}
+	},
+	onError(error) {
+		toast({
+			title: __("Error"),
+			text: error.messages?.[0] || __("Unable to open billing portal"),
+			icon: "alert-circle",
+			position: "bottom-center",
+			iconClasses: "text-red-500",
+		})
+	},
+})
+
+const manageBilling = () => {
+	billingPortal.submit()
+}
 
 const disablePushSetting = computed(() => {
 	return (

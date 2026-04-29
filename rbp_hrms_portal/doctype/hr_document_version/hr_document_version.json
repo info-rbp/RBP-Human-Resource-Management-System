@@ -1,0 +1,87 @@
+{
+  "doctype": "DocType",
+  "name": "HR Document Version",
+  "module": "RBP HRMS Portal",
+  "custom": 1,
+  "fields": [
+    {
+      "fieldname": "hr_document",
+      "fieldtype": "Link",
+      "options": "HR Document",
+      "label": "HR Document",
+      "reqd": 1
+    },
+    {
+      "fieldname": "version_number",
+      "fieldtype": "Int",
+      "label": "Version Number",
+      "reqd": 1
+    },
+    {
+      "fieldname": "file",
+      "fieldtype": "Attach",
+      "label": "File",
+      "reqd": 1
+    },
+    {
+      "fieldname": "uploaded_by",
+      "fieldtype": "Link",
+      "options": "User",
+      "label": "Uploaded By",
+      "read_only": 1
+    },
+    {
+      "fieldname": "uploaded_on",
+      "fieldtype": "Datetime",
+      "label": "Uploaded On",
+      "read_only": 1
+    },
+    {
+      "fieldname": "change_notes",
+      "fieldtype": "Text Editor",
+      "label": "Change Notes"
+    },
+    {
+      "fieldname": "is_current_version",
+      "fieldtype": "Check",
+      "label": "Current Version",
+      "default": 0
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "HR Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "HR User",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "Payroll Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "Payroll User",
+      "read": 1
+    },
+    {
+      "role": "Employee",
+      "read": 1
+    }
+  ]
+}

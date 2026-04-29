@@ -52,6 +52,7 @@ import { createResource, ErrorMessage } from "frappe-ui"
 
 import FormView from "@/components/FormView.vue"
 import SalaryDetailTable from "@/components/SalaryDetailTable.vue"
+import { getFrappeHeaders } from "@/utils/siteName"
 
 import { getCompanyCurrency } from "@/data/currencies"
 
@@ -128,10 +129,7 @@ function downloadPDF() {
 	const salarySlipName = salarySlip.value.name
 	loading.value = true
 
-	let headers = { "X-Frappe-Site-Name": window.location.hostname }
-	if (window.csrf_token) {
-		headers["X-Frappe-CSRF-Token"] = window.csrf_token
-	}
+	let headers = getFrappeHeaders()
 
 	fetch("/api/method/hrms.api._download_pdf", {
 		method: "POST",

@@ -1,0 +1,52 @@
+{
+  "doctype": "DocType",
+  "name": "HR Document Category",
+  "module": "RBP HRMS Portal",
+  "custom": 1,
+  "autoname": "field:category_name",
+  "fields": [
+    {
+      "fieldname": "category_name",
+      "fieldtype": "Data",
+      "label": "Category Name",
+      "reqd": 1
+    },
+    {
+      "fieldname": "description",
+      "fieldtype": "Text",
+      "label": "Description"
+    },
+    {
+      "fieldname": "applies_to",
+      "fieldtype": "Select",
+      "label": "Applies To",
+      "options": "Employee\nCompany\nPayroll\nRecruitment\nOnboarding\nOther",
+      "default": "Employee"
+    },
+    {
+      "fieldname": "requires_expiry_date",
+      "fieldtype": "Check",
+      "label": "Requires Expiry Date"
+    },
+    {
+      "fieldname": "requires_acknowledgement",
+      "fieldtype": "Check",
+      "label": "Requires Acknowledgement"
+    },
+    {
+      "fieldname": "is_active",
+      "fieldtype": "Check",
+      "label": "Active",
+      "default": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ]
+}

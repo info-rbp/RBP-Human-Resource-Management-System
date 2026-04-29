@@ -1,0 +1,269 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 0,
+ "autoname": "field:tenant_slug",
+ "creation": "2026-04-28 00:00:00.000000",
+ "doctype": "DocType",
+ "document_type": "Setup",
+ "engine": "InnoDB",
+ "field_order": [
+  "tenant_details_section",
+  "tenant_slug",
+  "organization_name",
+  "admin_name",
+  "admin_email",
+  "column_break_1",
+  "base_domain",
+  "site_name",
+  "status",
+  "suspend_reason",
+  "billing_section",
+  "plan",
+  "included_employees",
+  "active_employee_count",
+  "extra_employee_count",
+  "column_break_2",
+  "current_period_end",
+  "grace_ends_on",
+  "checkout_started_on",
+  "provisioning_section",
+  "provisioning_state",
+  "provisioning_started_on",
+  "provisioned_on",
+  "provisioning_error",
+  "stripe_section",
+  "stripe_customer_id",
+  "stripe_subscription_id",
+  "stripe_checkout_session_id",
+  "column_break_3",
+  "base_price_id",
+  "extra_employee_price_id",
+  "stripe_base_subscription_item_id",
+  "stripe_extra_employee_subscription_item_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "tenant_details_section",
+   "fieldtype": "Section Break",
+   "label": "Tenant"
+  },
+  {
+   "fieldname": "tenant_slug",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Tenant Slug",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "organization_name",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "Organization Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "admin_name",
+   "fieldtype": "Data",
+   "label": "Admin Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "admin_email",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Admin Email",
+   "options": "Email",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "base_domain",
+   "fieldtype": "Data",
+   "label": "Base Domain"
+  },
+  {
+   "fieldname": "site_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Site Name",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "default": "Pending",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Pending\nCheckout Open\nProvisioning\nActive\nGrace\nSuspended\nCanceled\nProvisioning Failed",
+   "reqd": 1
+  },
+  {
+   "fieldname": "suspend_reason",
+   "fieldtype": "Small Text",
+   "label": "Suspend Reason"
+  },
+  {
+   "fieldname": "billing_section",
+   "fieldtype": "Section Break",
+   "label": "Billing"
+  },
+  {
+   "fieldname": "plan",
+   "fieldtype": "Link",
+   "label": "Plan",
+   "options": "RBP Billing Plan"
+  },
+  {
+   "default": "25",
+   "fieldname": "included_employees",
+   "fieldtype": "Int",
+   "label": "Included Employees"
+  },
+  {
+   "default": "0",
+   "fieldname": "active_employee_count",
+   "fieldtype": "Int",
+   "label": "Active Employee Count",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "extra_employee_count",
+   "fieldtype": "Int",
+   "label": "Extra Employee Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "current_period_end",
+   "fieldtype": "Datetime",
+   "label": "Current Period End"
+  },
+  {
+   "fieldname": "grace_ends_on",
+   "fieldtype": "Date",
+   "label": "Grace Ends On"
+  },
+  {
+   "fieldname": "checkout_started_on",
+   "fieldtype": "Datetime",
+   "label": "Checkout Started On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "provisioning_section",
+   "fieldtype": "Section Break",
+   "label": "Provisioning"
+  },
+  {
+   "default": "Not Started",
+   "fieldname": "provisioning_state",
+   "fieldtype": "Select",
+   "label": "Provisioning State",
+   "options": "Not Started\nQueued\nRunning\nProvisioned\nFailed"
+  },
+  {
+   "fieldname": "provisioning_started_on",
+   "fieldtype": "Datetime",
+   "label": "Provisioning Started On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "provisioned_on",
+   "fieldtype": "Datetime",
+   "label": "Provisioned On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "provisioning_error",
+   "fieldtype": "Long Text",
+   "label": "Provisioning Error",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stripe_section",
+   "fieldtype": "Section Break",
+   "label": "Stripe"
+  },
+  {
+   "fieldname": "stripe_customer_id",
+   "fieldtype": "Data",
+   "label": "Stripe Customer ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stripe_subscription_id",
+   "fieldtype": "Data",
+   "label": "Stripe Subscription ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stripe_checkout_session_id",
+   "fieldtype": "Data",
+   "label": "Stripe Checkout Session ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "base_price_id",
+   "fieldtype": "Data",
+   "label": "Base Price ID"
+  },
+  {
+   "fieldname": "extra_employee_price_id",
+   "fieldtype": "Data",
+   "label": "Extra Employee Price ID"
+  },
+  {
+   "fieldname": "stripe_base_subscription_item_id",
+   "fieldtype": "Data",
+   "label": "Base Subscription Item ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stripe_extra_employee_subscription_item_id",
+   "fieldtype": "Data",
+   "label": "Extra Employee Subscription Item ID",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-28 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS",
+ "name": "RBP Tenant",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

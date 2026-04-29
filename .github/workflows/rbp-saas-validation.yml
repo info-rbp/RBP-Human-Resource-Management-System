@@ -1,0 +1,64 @@
+name: RBP SaaS Validation
+
+on:
+  pull_request:
+    paths:
+      - "hrms/saas/**"
+      - "hrms/www/signup.*"
+      - "frontend/**"
+      - "roster/**"
+      - "docker/**"
+      - "docs/rbp-saas-runbook.md"
+      - "pyproject.toml"
+      - "package.json"
+      - ".github/workflows/rbp-saas-validation.yml"
+  workflow_dispatch:
+
+jobs:
+  static-checks:
+    name: Static SaaS Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          check-latest: true
+
+      - name: Python syntax
+        run: python -m compileall -q hrms/saas hrms/www/signup.py hrms/hooks.py
+
+      - name: Metadata validation
+        run: |
+          python -m json.tool hrms/saas/doctype/rbp_tenant/rbp_tenant.json >/dev/null
+          python -m json.tool hrms/saas/doctype/rbp_billing_plan/rbp_billing_plan.json >/dev/null
+          python -m json.tool hrms/saas/doctype/stripe_webhook_event/stripe_webhook_event.json >/dev/null
+          python - <<'PY'
+          import tomllib
+          with open("pyproject.toml", "rb") as f:
+              tomllib.load(f)
+          PY
+
+      - name: Docker compose validation
+        run: docker compose -f docker/docker-compose.yml config >/dev/null
+
+      - name: Frappe fork visibility
+        run: git ls-remote --heads https://github.com/info-rbp/frappeframework.git develop
+
+      - name: Frontend build
+        run: |
+          yarn install --frozen-lockfile
+          yarn build
+
+      - name: Whitelabel source scan
+        run: |
+          ! grep -RInE "Frappe HR|Frappe Cloud|github.com/frappe/hrms|docs.frappe.io/hr" \
+            README.md hrms frontend roster docker pyproject.toml package.json \
+            --exclude-dir=locale \
+            --exclude-dir=public \
+            --exclude='*.map'

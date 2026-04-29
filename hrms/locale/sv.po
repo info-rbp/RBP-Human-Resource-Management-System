@@ -4375,7 +4375,7 @@ msgstr "Delkostnad"
 
 #. Label of a Desktop Icon
 #: frontend/src/components/BaseLayout.vue:9 hrms/desktop_icon/frappe_hr.json
-msgid "Frappe HR"
+msgid "RBP HRMS"
 msgstr "Personal"
 
 #. Label of the from_amount (Currency) field in DocType 'Taxable Salary Slab'
@@ -5049,8 +5049,8 @@ msgid "If set, the job opening will be closed automatically after this date"
 msgstr "Om vald,jobb erbjudande stängs automatiskt efter detta datum"
 
 #: hrms/patches/v15_0/notify_about_loan_app_separation.py:17
-msgid "If you are using loans in salary slips, please install the {0} app from Frappe Cloud Marketplace or GitHub to continue using loan integration with payroll."
-msgstr "Om du använder lån i lönespecifikation, installera {0} app från Frappe Cloud Marketplace eller GitHub för att fortsätta använda låneintegration med lön."
+msgid "If you are using loans in salary slips, please install the {0} app from GitHub to continue using loan integration with payroll."
+msgstr "Om du använder lån i lönespecifikation, installera {0} app från GitHub eller GitHub för att fortsätta använda låneintegration med lön."
 
 #. Label of the upload_attendance_data (Section Break) field in DocType 'Upload
 #. Attendance'
@@ -5220,8 +5220,8 @@ msgstr "Installera"
 
 #: frontend/src/components/InstallPrompt.vue:5
 #: frontend/src/components/InstallPrompt.vue:28
-msgid "Install Frappe HR"
-msgstr "Installera Frappe HR"
+msgid "Install RBP HRMS"
+msgstr "Installera RBP HRMS"
 
 #: hrms/hr/doctype/leave_application/leave_application.py:489
 msgid "Insufficient Balance"
@@ -6405,7 +6405,7 @@ msgid "Login Failed"
 msgstr "Inloggning misslyckades"
 
 #: frontend/src/views/Login.vue:8
-msgid "Login to Frappe HR"
+msgid "Login to RBP HRMS"
 msgstr "Logga in i Personal"
 
 #: frontend/src/components/CheckInPanel.vue:129

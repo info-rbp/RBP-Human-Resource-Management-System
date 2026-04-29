@@ -1,22 +1,23 @@
 {
   "private": true,
-  "name": "hrms",
-  "description": "Open Source HR & Payroll System powered by the Frappe Framework",
+  "name": "rbp-hrms",
+  "description": "Remote Business Partner Human Resource Management System powered by the Frappe Framework",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/frappe/hrms.git"
+    "url": "https://remotebusinesspartner.com"
   },
-  "homepage": "https://frappe.io/hr",
-  "author": "Frappe Technologies Pvt. Ltd.",
+  "homepage": "https://remotebusinesspartner.com",
+  "author": "Remote Business Partner",
   "license": "GPL-3.0",
   "bugs": {
-    "url": "https://github.com/frappe/hrms/issues"
+    "url": "https://remotebusinesspartner.com"
   },
   "aworkspaces": ["frontend", "roster", "frappe-ui"],
   "scripts": {
     "postinstall": "yarn install-pwa-deps && yarn install-roster-deps",
     "install-pwa-deps": "cd frontend && yarn install --check-files",
     "install-roster-deps": "cd roster && yarn install --check-files",
+    "dev": "yarn dev-pwa",
     "dev-pwa": "cd frontend && yarn dev",
     "dev-roster": "cd roster && yarn dev",
     "build": "yarn build-pwa && yarn build-roster",

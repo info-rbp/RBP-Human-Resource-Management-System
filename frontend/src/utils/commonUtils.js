@@ -1,14 +1,10 @@
 import { toast } from "frappe-ui"
 
+import { getFrappeHeaders } from "@/utils/siteName"
+
 export function useDownloadPDF() {
 	async function downloadPDF({ doctype, docname, filename = null }) {
-		
-		const headers = {
-			"X-Frappe-Site-Name": window.location.hostname,
-		}
-		if (window.csrf_token) {
-			headers["X-Frappe-CSRF-Token"] = window.csrf_token
-		}
+		const headers = getFrappeHeaders()
 
 		fetch("/api/method/hrms.api._download_pdf", {
 			method: "POST",

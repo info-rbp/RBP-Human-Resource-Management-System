@@ -1,3 +1,4 @@
+import json
 import os
 
 import frappe
@@ -23,6 +24,137 @@ def after_install():
 	create_default_role_profiles()
 	run_post_install_patches()
 	add_default_hr_permissions()
+	set_rbp_defaults()
+	configure_rbp_desk()
+
+
+def after_migrate():
+	update_select_perm_after_install()
+	set_rbp_defaults()
+	configure_rbp_desk()
+
+
+def set_rbp_defaults():
+	from hrms.saas.tenant import set_branded_defaults
+
+	set_branded_defaults()
+
+
+def configure_rbp_desk():
+	"""Keep the Desk focused on HRMS membership administration."""
+	ensure_saas_module()
+	ensure_rbp_saas_workspace()
+	update_rbp_workspace_visibility()
+
+
+def ensure_saas_module():
+	if frappe.db.exists("Module Def", "SaaS"):
+		return
+
+	frappe.get_doc(
+		{
+			"doctype": "Module Def",
+			"module_name": "SaaS",
+			"app_name": "hrms",
+			"custom": 0,
+		}
+	).insert(ignore_permissions=True)
+
+
+def ensure_rbp_saas_workspace():
+	required_doctypes = ("RBP Tenant", "RBP Billing Plan", "Stripe Webhook Event")
+	if any(not frappe.db.exists("DocType", doctype) for doctype in required_doctypes):
+		return
+
+	if frappe.db.exists("Workspace", "RBP SaaS"):
+		workspace = frappe.get_doc("Workspace", "RBP SaaS")
+	else:
+		workspace = frappe.new_doc("Workspace")
+
+	workspace.update(
+		{
+			"label": "RBP SaaS",
+			"title": "RBP SaaS",
+			"module": "SaaS",
+			"icon": "credit-card",
+			"public": 1,
+			"is_hidden": 0,
+			"sequence_id": 1,
+			"content": json.dumps(
+				[
+					{"id": "rbp-saas-header", "type": "header", "data": {"text": "RBP SaaS"}},
+					{"id": "rbp-saas-shortcuts", "type": "shortcut", "data": {"shortcut_name": "Tenants", "col": 3}},
+					{"id": "rbp-saas-card", "type": "card", "data": {"card_name": "Memberships", "col": 4}},
+				]
+			),
+		}
+	)
+	workspace.set("shortcuts", [])
+	workspace.set("links", [])
+
+	for label, link_to in (
+		("Tenants", "RBP Tenant"),
+		("Billing Plans", "RBP Billing Plan"),
+		("Stripe Webhook Events", "Stripe Webhook Event"),
+		("Users", "User"),
+	):
+		workspace.append(
+			"links",
+			{
+				"type": "Link",
+				"label": label,
+				"link_type": "DocType",
+				"link_to": link_to,
+			},
+		)
+
+	workspace.flags.ignore_permissions = True
+	if workspace.is_new():
+		workspace.insert()
+	else:
+		workspace.save()
+
+
+def update_rbp_workspace_visibility():
+	visible_workspaces = {
+		"RBP SaaS",
+		"HR",
+		"HR Setup",
+		"Recruitment",
+		"Leaves",
+		"Payroll",
+		"Performance",
+		"Shift & Attendance",
+		"Expenses",
+		"Tax & Benefits",
+		"Tenure",
+		"Users",
+	}
+	hidden_erp_workspaces = {
+		"Accounting",
+		"Assets",
+		"Buying",
+		"CRM",
+		"ERPNext Settings",
+		"Financial Reports",
+		"Invoicing",
+		"Manufacturing",
+		"Projects",
+		"Quality",
+		"Selling",
+		"Stock",
+		"Subcontracting",
+		"Support",
+		"Website",
+	}
+
+	for workspace in visible_workspaces:
+		if frappe.db.exists("Workspace", workspace):
+			frappe.db.set_value("Workspace", workspace, {"public": 1, "is_hidden": 0})
+
+	for workspace in hidden_erp_workspaces:
+		if frappe.db.exists("Workspace", workspace):
+			frappe.db.set_value("Workspace", workspace, {"public": 0, "is_hidden": 1})
 
 
 def before_uninstall():

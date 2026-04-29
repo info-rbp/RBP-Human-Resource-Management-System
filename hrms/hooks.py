@@ -1,19 +1,19 @@
 app_name = "hrms"
-app_title = "Frappe HR"
-app_publisher = "Frappe Technologies Pvt. Ltd."
-app_description = "Modern HR and Payroll Software"
-app_email = "contact@frappe.io"
+app_title = "Remote Business Partner Human Resource Management System"
+app_publisher = "Remote Business Partner"
+app_description = "Remote Business Partner Human Resource Management System"
+app_email = "support@remotebusinesspartner.com"
 app_license = "GNU General Public License (v3)"
 required_apps = ["frappe/erpnext"]
-source_link = "http://github.com/frappe/hrms"
-app_logo_url = "/assets/hrms/images/frappe-hr-logo.svg"
+source_link = ""
+app_logo_url = "/assets/hrms/images/rbp-hrms-logo.svg"
 app_home = "/desk/people"
 
 add_to_apps_screen = [
 	{
 		"name": "hrms",
-		"logo": "/assets/hrms/images/frappe-hr-logo.svg",
-		"title": "Frappe HR",
+		"logo": "/assets/hrms/images/rbp-hrms-logo.svg",
+		"title": "RBP HRMS",
 		"route": "/desk/people",
 		"has_permission": "hrms.hr.utils.check_app_permission",
 	}
@@ -98,7 +98,7 @@ jinja = {
 
 # before_install = "hrms.install.before_install"
 after_install = "hrms.install.after_install"
-after_migrate = "hrms.setup.update_select_perm_after_install"
+after_migrate = "hrms.setup.after_migrate"
 
 setup_wizard_complete = "hrms.subscription_utils.update_erpnext_access"
 
@@ -226,6 +226,7 @@ scheduler_events = {
 	],
 	"hourly": [
 		"hrms.hr.doctype.daily_work_summary_group.daily_work_summary_group.trigger_emails",
+		"hrms.saas.billing.suspend_expired_grace_periods",
 	],
 	"hourly_long": [
 		"hrms.hr.doctype.shift_type.shift_type.update_last_sync_of_checkin",
@@ -239,6 +240,7 @@ scheduler_events = {
 		"hrms.hr.doctype.interview.interview.send_daily_feedback_reminder",
 		"hrms.hr.doctype.shift_assignment.shift_assignment.mark_expired_shift_assignments_as_inactive",
 		"hrms.hr.doctype.job_opening.job_opening.close_expired_job_openings",
+		"hrms.saas.billing.reconcile_employee_counts",
 	],
 	"daily_long": [
 		"hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry.process_expired_allocation",
@@ -348,9 +350,9 @@ ignore_links_on_delete = ["PWA Notification"]
 # Authentication and authorization
 # --------------------------------
 
-# auth_hooks = [
-# 	"hrms.auth.validate"
-# ]
+before_login = ["hrms.saas.guards.validate_login_access"]
+
+before_request = ["hrms.saas.guards.enforce_request_access"]
 
 # Translation
 # --------------------------------

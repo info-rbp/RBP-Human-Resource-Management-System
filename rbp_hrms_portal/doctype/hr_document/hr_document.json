@@ -1,0 +1,168 @@
+{
+  "doctype": "DocType",
+  "name": "HR Document",
+  "module": "RBP HRMS Portal",
+  "custom": 1,
+  "fields": [
+    {
+      "fieldname": "document_title",
+      "fieldtype": "Data",
+      "label": "Document Title",
+      "reqd": 1
+    },
+    {
+      "fieldname": "document_category",
+      "fieldtype": "Link",
+      "options": "HR Document Category",
+      "label": "Document Category",
+      "reqd": 1
+    },
+    {
+      "fieldname": "document_type",
+      "fieldtype": "Select",
+      "label": "Document Type",
+      "options": "Employee Document\nCompany Document\nPolicy Document\nContract\nCertification\nVisa / Work Rights\nPayroll Document\nRecruitment Document\nOther",
+      "reqd": 1
+    },
+    {
+      "fieldname": "linked_employee",
+      "fieldtype": "Link",
+      "options": "Employee",
+      "label": "Linked Employee",
+      "depends_on": "eval:doc.document_type == 'Employee Document'"
+    },
+    {
+      "fieldname": "linked_company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "label": "Linked Company",
+      "depends_on": "eval:doc.document_type in ['Company Document','Policy Document','Contract','Payroll Document','Other']"
+    },
+    {
+      "fieldname": "linked_job_applicant",
+      "fieldtype": "Link",
+      "options": "Job Applicant",
+      "label": "Linked Job Applicant",
+      "depends_on": "eval:doc.document_type == 'Recruitment Document'"
+    },
+    {
+      "fieldname": "linked_payroll_entry",
+      "fieldtype": "Link",
+      "options": "Payroll Entry",
+      "label": "Linked Payroll Entry",
+      "depends_on": "eval:doc.document_type == 'Payroll Document'"
+    },
+    {
+      "fieldname": "file",
+      "fieldtype": "Attach",
+      "label": "Document File",
+      "reqd": 1
+    },
+    {
+      "fieldname": "file_name",
+      "fieldtype": "Data",
+      "label": "File Name",
+      "read_only": 1
+    },
+    {
+      "fieldname": "file_size",
+      "fieldtype": "Data",
+      "label": "File Size",
+      "read_only": 1
+    },
+    {
+      "fieldname": "uploaded_by",
+      "fieldtype": "Link",
+      "options": "User",
+      "label": "Uploaded By",
+      "read_only": 1
+    },
+    {
+      "fieldname": "uploaded_on",
+      "fieldtype": "Datetime",
+      "label": "Uploaded On",
+      "read_only": 1
+    },
+    {
+      "fieldname": "expiry_date",
+      "fieldtype": "Date",
+      "label": "Expiry Date"
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "Draft\nActive\nExpired\nArchived\nRequires Renewal",
+      "default": "Draft"
+    },
+    {
+      "fieldname": "confidentiality_level",
+      "fieldtype": "Select",
+      "label": "Confidentiality Level",
+      "options": "Public\nInternal\nHR Only\nPayroll Only\nManager Only",
+      "default": "Internal"
+    },
+    {
+      "fieldname": "requires_acknowledgement",
+      "fieldtype": "Check",
+      "label": "Requires Acknowledgement"
+    },
+    {
+      "fieldname": "acknowledgement_due_date",
+      "fieldtype": "Date",
+      "label": "Acknowledgement Due Date"
+    },
+    {
+      "fieldname": "current_version",
+      "fieldtype": "Link",
+      "options": "HR Document Version",
+      "label": "Current Version",
+      "read_only": 1
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Text Editor",
+      "label": "Notes"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "HR Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "HR User",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "Payroll Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "Payroll User",
+      "read": 1
+    },
+    {
+      "role": "Manager",
+      "read": 1
+    },
+    {
+      "role": "Employee",
+      "read": 1
+    }
+  ]
+}

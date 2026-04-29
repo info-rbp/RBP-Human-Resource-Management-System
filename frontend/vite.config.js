@@ -24,34 +24,34 @@ export default defineConfig({
 			},
 			manifest: {
 				display: "standalone",
-				name: "Frappe HR",
-				short_name: "Frappe HR",
+				name: "Remote Business Partner Human Resource Management System",
+				short_name: "RBP HRMS",
 				start_url: "/hrms",
 				description: "Everyday HR & Payroll operations at your fingertips",
 				theme_color: "#ffffff",
 				icons: [
 					{
-						src: "/assets/hrms/manifest/manifest-icon-192.maskable.png",
-						sizes: "192x192",
-						type: "image/png",
+						src: "/assets/hrms/manifest/rbp-hrms-logo.svg",
+						sizes: "512x512",
+						type: "image/svg+xml",
 						purpose: "any",
 					},
 					{
-						src: "/assets/hrms/manifest/manifest-icon-192.maskable.png",
-						sizes: "192x192",
-						type: "image/png",
+						src: "/assets/hrms/manifest/rbp-hrms-logo.svg",
+						sizes: "512x512",
+						type: "image/svg+xml",
 						purpose: "maskable",
 					},
 					{
-						src: "/assets/hrms/manifest/manifest-icon-512.maskable.png",
+						src: "/assets/hrms/manifest/rbp-hrms-logo.svg",
 						sizes: "512x512",
-						type: "image/png",
+						type: "image/svg+xml",
 						purpose: "any",
 					},
 					{
-						src: "/assets/hrms/manifest/manifest-icon-512.maskable.png",
+						src: "/assets/hrms/manifest/rbp-hrms-logo.svg",
 						sizes: "512x512",
-						type: "image/png",
+						type: "image/svg+xml",
 						purpose: "maskable",
 					},
 				],
@@ -96,11 +96,13 @@ function getProxyOptions() {
 		console.log("No common_site_config.json found, using default port 8000")
 	}
 	return {
-		"^/(app|login|api|assets|files|private)": {
+		"^/(app|desk|login|signup|api|assets|files|private)": {
 			target: `http://127.0.0.1:${webserver_port}`,
 			ws: true,
 			router: function (req) {
-				const site_name = req.headers.host.split(":")[0]
+				const site_name =
+					req.headers["x-frappe-site-name"] ||
+					req.headers.host?.split(":")[0]
 				console.log(`Proxying ${req.url} to ${site_name}:${webserver_port}`)
 				return `http://${site_name}:${webserver_port}`
 			},

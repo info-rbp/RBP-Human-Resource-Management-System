@@ -5,12 +5,22 @@
 				<div class="flex flex-col mx-auto gap-3 items-center">
 					<FrappeHRLogo class="h-8 w-8" />
 					<div class="text-3xl font-semibold text-gray-900 text-center">
-						{{ __("Login to Frappe HR") }}
+						{{ __("Login to RBP HRMS") }}
 					</div>
 				</div>
 
 				<div class="mx-auto mt-10 w-full px-8 sm:w-96">
-					<form v-if="!user_pass_login_disabled.data" class="flex flex-col space-y-4" @submit.prevent="submit">
+					<div class="mb-4">
+						<Input
+							:label="__('Tenant')"
+							:placeholder="__('hrms.localhost')"
+							v-model="siteName"
+							type="text"
+							autocomplete="organization"
+						/>
+					</div>
+
+					<form v-if="!isUserPassLoginDisabled" class="flex flex-col space-y-4" @submit.prevent="submit">
 						<Input
 							:label="__('Email')"
 							:placeholder="__('johndoe@mail.com')"
@@ -27,7 +37,8 @@
 						/>
 						<ErrorMessage :message="errorMessage" />
 						<Button
-							:loading="session.login.loading"
+							:disabled="loginSubmitting"
+							:loading="loginSubmitting"
 							variant="solid"
 							class="disabled:bg-gray-700 disabled:text-white !mt-6"
 						>
@@ -36,7 +47,7 @@
 					</form>
 
 					<template v-if="authProviders.data?.length">
-						<div v-if="!user_pass_login_disabled.data" class="text-center text-sm text-gray-600 my-4">or</div>
+						<div v-if="!isUserPassLoginDisabled" class="text-center text-sm text-gray-600 my-4">or</div>
 						<div class="space-y-4">
 							<a
 								v-for="provider in authProviders.data"
@@ -50,7 +61,7 @@
 						</div>
 					</template>
 
-					<div v-else-if="user_pass_login_disabled.data" class="text-center text-gray-600 py-8">{{ __("No login methods are available. Please contact your administrator.") }}</div>
+					<div v-else-if="isUserPassLoginDisabled" class="text-center text-gray-600 py-8">{{ __("No login methods are available. Please contact your administrator.") }}</div>
 				</div>
 			</div>
 
@@ -93,7 +104,8 @@
 						/>
 						<ErrorMessage :message="errorMessage" />
 						<Button
-							:loading="session.otp.loading"
+							:disabled="loginSubmitting"
+							:loading="loginSubmitting"
 							variant="solid"
 							class="disabled:bg-gray-700 disabled:text-white !mt-6"
 						>
@@ -108,14 +120,17 @@
 
 <script setup>
 import { IonPage, IonContent } from "@ionic/vue"
-import { inject, reactive, ref } from "vue"
+import { computed, inject, reactive, ref, watch } from "vue"
 import { Input, Button, ErrorMessage, Dialog, createResource } from "frappe-ui"
 
 import FrappeHRLogo from "@/components/icons/FrappeHRLogo.vue"
+import { getSiteName, setSiteName } from "@/utils/siteName"
 
+const siteName = ref(getSiteName())
 const email = ref(null)
 const password = ref(null)
 const errorMessage = ref("")
+const loginSubmitting = ref(false)
 
 const resetPassword = reactive({
 	showDialog: false,
@@ -131,8 +146,21 @@ const otp = reactive({
 const session = inject("$session")
 const __ = inject("$translate")
 
+function syncSiteName() {
+	const syncedSiteName = setSiteName(siteName.value || getSiteName())
+	if (siteName.value !== syncedSiteName) {
+		siteName.value = syncedSiteName
+	}
+	return syncedSiteName
+}
+
 async function submit(e) {
+	if (loginSubmitting.value) return
+	loginSubmitting.value = true
+	errorMessage.value = ""
+
 	try {
+		syncSiteName()
 		let response
 		if (otp.showDialog) {
 			response = await session.otp(otp.tmp_id, otp.code)
@@ -160,19 +188,38 @@ async function submit(e) {
 			}
 		}
 	} catch (error) {
-		errorMessage.value = error.messages.join("\n")
+		errorMessage.value = error.messages?.join("\n") || error.message || __("Login failed")
+	} finally {
+		loginSubmitting.value = false
 	}
 }
 
 const user_pass_login_disabled = createResource({
 	url: "hrms.api.system_settings.get_user_pass_login_disabled",
-	method: 'GET',
-	initialData: 1,
+	method: "GET",
+	initialData: null,
 	auto: true,
 })
 
 const authProviders = createResource({
 	url: "hrms.api.oauth.oauth_providers",
 	auto: true,
+})
+
+const isUserPassLoginDisabled = computed(() => {
+	return user_pass_login_disabled.data === true || user_pass_login_disabled.data === 1
+})
+
+let loginMethodsRefreshTimer = null
+watch(siteName, () => {
+	errorMessage.value = ""
+	setSiteName(siteName.value)
+
+	clearTimeout(loginMethodsRefreshTimer)
+	loginMethodsRefreshTimer = setTimeout(() => {
+		if (!siteName.value?.trim()) return
+		user_pass_login_disabled.reload()
+		authProviders.reload()
+	}, 350)
 })
 </script>

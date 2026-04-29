@@ -1,0 +1,52 @@
+[
+  {
+    "doctype": "Report",
+    "name": "Expiring HR Documents",
+    "module": "RBP HRMS Portal",
+    "ref_doctype": "HR Document",
+    "report_type": "Query Report",
+    "is_standard": "No",
+    "disabled": 0,
+    "query": "SELECT name, document_title, document_type, document_category, linked_employee, linked_company, expiry_date, status, confidentiality_level FROM `tabHR Document` WHERE expiry_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 30 DAY) AND status IN ('Active', 'Requires Renewal') ORDER BY expiry_date ASC"
+  },
+  {
+    "doctype": "Report",
+    "name": "Expired HR Documents",
+    "module": "RBP HRMS Portal",
+    "ref_doctype": "HR Document",
+    "report_type": "Query Report",
+    "is_standard": "No",
+    "disabled": 0,
+    "query": "SELECT name, document_title, document_type, document_category, linked_employee, linked_company, expiry_date, status, confidentiality_level FROM `tabHR Document` WHERE expiry_date < CURDATE() AND status = 'Expired' ORDER BY expiry_date DESC"
+  },
+  {
+    "doctype": "Report",
+    "name": "Pending Acknowledgements",
+    "module": "RBP HRMS Portal",
+    "ref_doctype": "HR Document Acknowledgement",
+    "report_type": "Query Report",
+    "is_standard": "No",
+    "disabled": 0,
+    "query": "SELECT name, hr_document, employee, acknowledgement_status, acknowledgement_due_date, acknowledged_on FROM `tabHR Document Acknowledgement` WHERE acknowledgement_status IN ('Pending', 'Overdue') ORDER BY acknowledgement_due_date ASC"
+  },
+  {
+    "doctype": "Report",
+    "name": "Employee Document Register",
+    "module": "RBP HRMS Portal",
+    "ref_doctype": "HR Document",
+    "report_type": "Query Report",
+    "is_standard": "No",
+    "disabled": 0,
+    "query": "SELECT name, document_title, document_type, document_category, linked_employee, linked_company, expiry_date, status, confidentiality_level FROM `tabHR Document` WHERE linked_employee IS NOT NULL ORDER BY linked_employee, document_title"
+  },
+  {
+    "doctype": "Report",
+    "name": "Company Document Register",
+    "module": "RBP HRMS Portal",
+    "ref_doctype": "HR Document",
+    "report_type": "Query Report",
+    "is_standard": "No",
+    "disabled": 0,
+    "query": "SELECT name, document_title, document_type, document_category, linked_company, expiry_date, status, confidentiality_level FROM `tabHR Document` WHERE linked_company IS NOT NULL ORDER BY linked_company, document_title"
+  }
+]

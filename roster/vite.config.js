@@ -41,11 +41,13 @@ function getProxyOptions() {
 		console.log("No common_site_config.json found, using default port 8000");
 	}
 	return {
-		"^/(app|login|api|assets|files|private)": {
+		"^/(app|desk|login|signup|api|assets|files|private)": {
 			target: `http://127.0.0.1:${webserver_port}`,
 			ws: true,
 			router: function (req) {
-				const site_name = req.headers.host.split(":")[0];
+				const site_name =
+					req.headers["x-frappe-site-name"] ||
+					req.headers.host?.split(":")[0];
 				console.log(`Proxying ${req.url} to ${site_name}:${webserver_port}`);
 				return `http://${site_name}:${webserver_port}`;
 			},

@@ -5,7 +5,14 @@ cd ~ || exit
 echo "Setting Up Bench..."
 
 pip install frappe-bench
-bench -v init frappe-bench --skip-assets --skip-redis-config-generation --python "$(which python)" --frappe-branch "${BASE_BRANCH}"
+frappe_repo_url=${FRAPPE_REPO_URL:-"https://github.com/info-rbp/frappeframework.git"}
+frappe_branch=${FRAPPE_BRANCH:-develop}
+bench -v init frappe-bench \
+	--skip-assets \
+	--skip-redis-config-generation \
+	--python "$(which python)" \
+	--frappe-path "${frappe_repo_url}" \
+	--frappe-branch "${frappe_branch}"
 cd ./frappe-bench || exit
 
 # We want to exclude strings from ERPNext from HRMS's translations.

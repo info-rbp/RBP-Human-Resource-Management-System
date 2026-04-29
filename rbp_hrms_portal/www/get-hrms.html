@@ -1,0 +1,61 @@
+{% set page_title = "Get HRMS — RBP HRMS" %}
+{% include "rbp_hrms_portal/templates/includes/head.html" %}
+<body class="portal-body">
+  {% include "rbp_hrms_portal/templates/includes/navbar.html" %}
+  <main class="portal-main">
+    <section class="section">
+      <div class="container section-heading">
+        <h2>Get RBP HRMS</h2>
+        <p>Launch your HRMS journey now with a simple weekly subscription.</p>
+      </div>
+      <div class="container cards">
+        <div class="card pricing-card">
+          <h3>Starter plan</h3>
+          <p class="price">$10 <small>per week</small></p>
+          <p>Perfect for small teams that need a fast, affordable HRMS solution.</p>
+        </div>
+        <div class="card">
+          <h3>Signup for access</h3>
+          <form id="rbp-hrms-signup-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="company_name">Company name</label>
+                <input id="company_name" name="company_name" type="text" class="form-input" required />
+              </div>
+              <div class="form-field">
+                <label for="full_name">Full name</label>
+                <input id="full_name" name="full_name" type="text" class="form-input" required />
+              </div>
+              <div class="form-field">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" class="form-input" required />
+              </div>
+              <div class="form-field">
+                <label for="phone">Phone number</label>
+                <input id="phone" name="phone" type="tel" class="form-input" />
+              </div>
+              <div class="form-field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" class="form-input" required />
+              </div>
+              <div class="form-field">
+                <label for="confirm_password">Confirm password</label>
+                <input id="confirm_password" name="confirm_password" type="password" class="form-input" required />
+              </div>
+            </div>
+            <div class="form-field form-checkbox">
+              <label>
+                <input id="accept_terms" name="accept_terms" type="checkbox" required />
+                I accept the terms and conditions.
+              </label>
+            </div>
+            <div id="signup-status" class="status-message" role="status"></div>
+            <button type="submit" class="button-primary">Subscribe</button>
+          </form>
+          <p style="margin-top: 1rem; color: var(--muted);">Stripe subscription checkout will be added in Phase 2.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  {% include "rbp_hrms_portal/templates/includes/footer.html" %}
+</body>

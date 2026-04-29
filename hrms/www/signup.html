@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{{ short_brand_name }} Signup</title>
+		<style>
+			:root {
+				color-scheme: light;
+				font-family: Inter, Arial, sans-serif;
+				color: #111827;
+				background: #f8fafc;
+			}
+			body {
+				margin: 0;
+			}
+			main {
+				min-height: 100vh;
+				display: grid;
+				place-items: center;
+				padding: 32px 16px;
+			}
+			.signup {
+				width: min(100%, 440px);
+			}
+			.brand {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				margin-bottom: 28px;
+			}
+			.brand img {
+				width: 44px;
+				height: 44px;
+			}
+			h1 {
+				margin: 0;
+				font-size: 24px;
+				line-height: 1.2;
+			}
+			p {
+				color: #4b5563;
+				line-height: 1.5;
+			}
+			form {
+				display: grid;
+				gap: 14px;
+				background: #ffffff;
+				border: 1px solid #e5e7eb;
+				border-radius: 8px;
+				padding: 22px;
+				box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+			}
+			label {
+				display: grid;
+				gap: 6px;
+				font-size: 14px;
+				font-weight: 600;
+			}
+			input {
+				height: 42px;
+				border: 1px solid #d1d5db;
+				border-radius: 6px;
+				padding: 0 12px;
+				font: inherit;
+			}
+			input:focus {
+				border-color: #0f766e;
+				outline: 2px solid rgba(15, 118, 110, 0.18);
+			}
+			button {
+				height: 44px;
+				border: 0;
+				border-radius: 6px;
+				background: #0f766e;
+				color: #ffffff;
+				font: inherit;
+				font-weight: 700;
+				cursor: pointer;
+			}
+			button:disabled {
+				cursor: wait;
+				opacity: 0.7;
+			}
+			.message {
+				min-height: 22px;
+				font-size: 14px;
+				color: #b91c1c;
+			}
+			.success {
+				color: #047857;
+			}
+			.hint {
+				font-size: 13px;
+				color: #6b7280;
+			}
+			.links {
+				margin-top: 16px;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 10px;
+				font-size: 13px;
+			}
+			a {
+				color: #0f766e;
+				text-decoration: none;
+			}
+			a:hover {
+				text-decoration: underline;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<section class="signup">
+				<div class="brand">
+					<img src="/assets/hrms/images/rbp-hrms-logo.svg" alt="{{ short_brand_name }}" />
+					<div>
+						<h1>{{ short_brand_name }}</h1>
+						<p>{{ brand_name }}</p>
+					</div>
+				</div>
+				<form id="signup-form">
+					<label>
+						Organization name
+						<input name="organization_name" autocomplete="organization" required />
+					</label>
+					<label>
+						Admin name
+						<input name="admin_name" autocomplete="name" required />
+					</label>
+					<label>
+						Admin email
+						<input name="admin_email" type="email" autocomplete="email" required />
+					</label>
+					<label>
+						Tenant slug
+						<input name="tenant_slug" autocomplete="organization" pattern="[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?" required />
+						<span class="hint">Your site will use this slug under {{ base_domain or "the configured base domain" }}.</span>
+					</label>
+					<div id="message" class="message"></div>
+					<button id="submit" type="submit">Continue to Checkout</button>
+					<div class="hint">
+						By continuing, you will be redirected to Stripe to start your subscription.
+					</div>
+				</form>
+				<div class="links">
+					{% if terms_url %}
+					<a href="{{ terms_url }}" target="_blank" rel="noopener">Terms</a>
+					{% endif %}
+					{% if privacy_url %}
+					<a href="{{ privacy_url }}" target="_blank" rel="noopener">Privacy</a>
+					{% endif %}
+					<a href="{{ support_url }}" target="_blank" rel="noopener">Support</a>
+				</div>
+			</section>
+		</main>
+		<script>
+			window.csrf_token = "{{ csrf_token }}";
+			const params = new URLSearchParams(window.location.search);
+			const message = document.querySelector("#message");
+			if (params.get("success")) {
+				message.classList.add("success");
+				message.textContent = "Checkout completed. Your tenant is being provisioned.";
+			}
+
+			document.querySelector("#signup-form").addEventListener("submit", async (event) => {
+				event.preventDefault();
+				const button = document.querySelector("#submit");
+				const formData = new FormData(event.currentTarget);
+				const payload = Object.fromEntries(formData.entries());
+				button.disabled = true;
+				message.classList.remove("success");
+				message.textContent = "";
+
+				try {
+					const response = await fetch("/api/method/hrms.saas.signup.create_checkout_session", {
+						method: "POST",
+						headers: {
+							"Accept": "application/json",
+							"Content-Type": "application/json",
+							"X-Frappe-CSRF-Token": window.csrf_token,
+						},
+						body: JSON.stringify(payload),
+					});
+					const data = await response.json();
+					if (!response.ok || data.exc) {
+						throw new Error(data.message || "Unable to start checkout.");
+					}
+					window.location.href = data.message.checkout_url;
+				} catch (error) {
+					message.textContent = error.message || "Unable to start checkout.";
+					button.disabled = false;
+				}
+			});
+		</script>
+	</body>
+</html>

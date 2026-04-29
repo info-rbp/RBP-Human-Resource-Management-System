@@ -1,3 +1,5 @@
+import { getFrappeHeaders } from "@/utils/siteName"
+
 function makeTranslationFunction() {
 	let messages = {};
 	return {
@@ -20,7 +22,9 @@ function makeTranslationFunction() {
 		// url.searchParams.append("app", "hrms");
 
 		try {
-			const response = await fetch(url);
+			const response = await fetch(url, {
+				headers: getFrappeHeaders(),
+			});
 			messages = await response.json() || {}
 		} catch (error) {
 			console.error("Failed to fetch translations:", error)

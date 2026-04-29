@@ -4372,7 +4372,7 @@ msgstr "Coût fractionnaire"
 
 #. Label of a Desktop Icon
 #: frontend/src/components/BaseLayout.vue:9 hrms/desktop_icon/frappe_hr.json
-msgid "Frappe HR"
+msgid "RBP HRMS"
 msgstr ""
 
 #. Label of the from_amount (Currency) field in DocType 'Taxable Salary Slab'
@@ -5046,8 +5046,8 @@ msgid "If set, the job opening will be closed automatically after this date"
 msgstr "Si défini, l'ouverture de la tâche sera fermée automatiquement après cette date"
 
 #: hrms/patches/v15_0/notify_about_loan_app_separation.py:17
-msgid "If you are using loans in salary slips, please install the {0} app from Frappe Cloud Marketplace or GitHub to continue using loan integration with payroll."
-msgstr "Si vous utilisez des prêts dans des feuillets de salaire, veuillez installer l'application {0} à partir de Frappe Cloud Marketplace ou GitHub pour continuer à utiliser l'intégration de crédit avec la paie."
+msgid "If you are using loans in salary slips, please install the {0} app from GitHub to continue using loan integration with payroll."
+msgstr "Si vous utilisez des prêts dans des feuillets de salaire, veuillez installer l'application {0} à partir de GitHub ou GitHub pour continuer à utiliser l'intégration de crédit avec la paie."
 
 #. Label of the upload_attendance_data (Section Break) field in DocType 'Upload
 #. Attendance'
@@ -5217,7 +5217,7 @@ msgstr "Installer"
 
 #: frontend/src/components/InstallPrompt.vue:5
 #: frontend/src/components/InstallPrompt.vue:28
-msgid "Install Frappe HR"
+msgid "Install RBP HRMS"
 msgstr ""
 
 #: hrms/hr/doctype/leave_application/leave_application.py:489
@@ -6402,7 +6402,7 @@ msgid "Login Failed"
 msgstr ""
 
 #: frontend/src/views/Login.vue:8
-msgid "Login to Frappe HR"
+msgid "Login to RBP HRMS"
 msgstr ""
 
 #: frontend/src/components/CheckInPanel.vue:129

@@ -2,17 +2,18 @@ import { createApp } from "vue"
 import App from "./App.vue"
 import router from "./router"
 import { initSocket } from "./socket"
+import { getFrappeHeaders, getSiteName } from "@/utils/siteName"
 
 import {
 	Button,
 	Input,
 	setConfig,
-	frappeRequest,
 	resourcesPlugin,
 	FormControl,
 } from "frappe-ui"
 import { translationsPlugin } from "./plugins/translationsPlugin.js"
 import EmptyState from "@/components/EmptyState.vue"
+import { frappeRequest } from "@/utils/frappeRequest"
 
 import { IonicVue } from "@ionic/vue"
 
@@ -34,9 +35,18 @@ import "./theme/variables.css"
 import "./main.css"
 
 const app = createApp(App)
+window.site_name = getSiteName()
 const socket = initSocket()
 
-setConfig("resourceFetcher", frappeRequest)
+setConfig("resourceFetcher", (options) =>
+	frappeRequest({
+		...options,
+		headers: {
+			...getFrappeHeaders(),
+			...(options.headers || {}),
+		},
+	}),
+)
 app.use(resourcesPlugin)
 app.use(translationsPlugin)
 
@@ -95,15 +105,21 @@ const registerServiceWorker = async () => {
 
 router.isReady().then(async () => {
 	if (import.meta.env.DEV) {
-		await frappeRequest({
-			url: "/api/method/hrms.www.hrms.get_context_for_dev",
-		}).then(async (values) => {
+		try {
+			const values = await frappeRequest({
+				url: "/api/method/hrms.www.hrms.get_context_for_dev",
+				headers: getFrappeHeaders(),
+			})
+
 			if (!window.frappe) window.frappe = {}
 			window.frappe.boot = values
-		})
+			window.site_name = values?.site_name || getSiteName()
+		} catch (error) {
+			console.warn("Could not load dev boot context:", error)
+		}
 	}
 
-	await translationsPlugin.isReady();
+	await translationsPlugin.isReady()
 	registerServiceWorker()
 	app.mount("#app")
 })

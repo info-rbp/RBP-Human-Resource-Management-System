@@ -1,0 +1,19 @@
+{% set page_title = "My Documents" %}
+{% include "rbp_hrms_portal/templates/includes/head.html" %}
+<body class="portal-body">
+{% include "rbp_hrms_portal/templates/includes/navbar.html" %}
+  <main class="portal-main">
+    {% if frappe.session.user == "Guest" %}
+      <script>window.location.href = "/login?redirect-to=/my-documents";</script>
+    {% endif %}
+    <section class="container">
+      <h1>My HR Documents</h1>
+      <p>Review your assigned HR documents, acknowledgements, and download any permitted attachments.</p>
+      <div id="documents-status" class="status-message"></div>
+      <div id="documents-loading">Loading documents...</div>
+      <div id="documents-list" class="document-list"></div>
+    </section>
+  </main>
+{% include "rbp_hrms_portal/templates/includes/footer.html" %}
+  <script src="{{ '/assets/rbp_hrms_portal/js/my_documents.js' | asset }}"></script>
+</body>

@@ -1,0 +1,83 @@
+{
+  "doctype": "DocType",
+  "name": "HR Document Expiry Reminder",
+  "module": "RBP HRMS Portal",
+  "custom": 1,
+  "fields": [
+    {
+      "fieldname": "hr_document",
+      "fieldtype": "Link",
+      "options": "HR Document",
+      "label": "HR Document",
+      "reqd": 1
+    },
+    {
+      "fieldname": "employee",
+      "fieldtype": "Link",
+      "options": "Employee",
+      "label": "Employee"
+    },
+    {
+      "fieldname": "expiry_date",
+      "fieldtype": "Date",
+      "label": "Expiry Date"
+    },
+    {
+      "fieldname": "reminder_date",
+      "fieldtype": "Date",
+      "label": "Reminder Date"
+    },
+    {
+      "fieldname": "reminder_status",
+      "fieldtype": "Select",
+      "label": "Reminder Status",
+      "options": "Pending\nSent\nFailed",
+      "default": "Pending"
+    },
+    {
+      "fieldname": "recipient_email",
+      "fieldtype": "Data",
+      "label": "Recipient Email"
+    },
+    {
+      "fieldname": "sent_on",
+      "fieldtype": "Datetime",
+      "label": "Sent On"
+    },
+    {
+      "fieldname": "error_message",
+      "fieldtype": "Text",
+      "label": "Error Message"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "HR Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "HR User",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "Payroll Manager",
+      "read": 1
+    },
+    {
+      "role": "Payroll User",
+      "read": 1
+    }
+  ]
+}

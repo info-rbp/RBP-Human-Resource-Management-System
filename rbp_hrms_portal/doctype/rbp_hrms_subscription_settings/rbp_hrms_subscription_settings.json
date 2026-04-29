@@ -1,0 +1,133 @@
+{
+  "doctype": "DocType",
+  "name": "RBP HRMS Subscription Settings",
+  "module": "RBP HRMS Portal",
+  "custom": 1,
+  "issingle": 1,
+  "fields": [
+    {
+      "fieldname": "stripe_secret_key",
+      "fieldtype": "Password",
+      "label": "Stripe Secret Key",
+      "reqd": 1
+    },
+    {
+      "fieldname": "stripe_publishable_key",
+      "fieldtype": "Data",
+      "label": "Stripe Publishable Key",
+      "description": "Publishable key for client-side Stripe integration if needed."
+    },
+    {
+      "fieldname": "stripe_webhook_secret",
+      "fieldtype": "Password",
+      "label": "Stripe Webhook Secret",
+      "description": "The Stripe webhook signing secret used to verify incoming events."
+    },
+    {
+      "fieldname": "stripe_price_id",
+      "fieldtype": "Data",
+      "label": "Stripe Price ID",
+      "description": "The price ID for the $10/week RBP HRMS subscription."
+    },
+    {
+      "fieldname": "success_url",
+      "fieldtype": "Data",
+      "label": "Checkout Success URL",
+      "description": "Frontend URL Stripe redirects to after successful payment."
+    },
+    {
+      "fieldname": "cancel_url",
+      "fieldtype": "Data",
+      "label": "Checkout Cancel URL",
+      "description": "Frontend URL used when checkout is cancelled."
+    },
+    {
+      "fieldname": "base_domain",
+      "fieldtype": "Data",
+      "label": "Client Base Domain",
+      "description": "Domain used to generate tenant site names, e.g. rbp-hrms.com."
+    },
+    {
+      "fieldname": "site_name_prefix",
+      "fieldtype": "Data",
+      "label": "Site Name Prefix",
+      "description": "Optional prefix for generated tenant site names."
+    },
+    {
+      "fieldname": "enable_auto_site_provisioning",
+      "fieldtype": "Check",
+      "label": "Enable Auto Site Provisioning",
+      "default": 1,
+      "description": "Automatically create a tenant site when Stripe activates a subscription."
+    },
+    {
+      "fieldname": "mariadb_root_password",
+      "fieldtype": "Password",
+      "label": "MariaDB Root Password",
+      "description": "Root password used to provision new tenant sites."
+    },
+    {
+      "fieldname": "default_client_admin_role",
+      "fieldtype": "Link",
+      "options": "Role",
+      "label": "Default Client Admin Role",
+      "description": "Additional role assigned to the first client admin user."
+    },
+    {
+      "fieldname": "suspend_on_subscription_cancelled",
+      "fieldtype": "Check",
+      "label": "Suspend on Subscription Cancelled",
+      "default": 1,
+      "description": "Automatically suspend tenant access when a Stripe subscription is cancelled."
+    },
+    {
+      "fieldname": "failed_payment_grace_period_days",
+      "fieldtype": "Int",
+      "label": "Failed Payment Grace Period (days)",
+      "default": 3,
+      "description": "Number of days to wait before suspending a tenant after a payment failure."
+    },
+    {
+      "fieldname": "provisioning_worker_enabled",
+      "fieldtype": "Check",
+      "label": "Provisioning Worker Enabled",
+      "default": 1,
+      "description": "Use Frappe background jobs to perform site provisioning asynchronously."
+    },
+    {
+      "fieldname": "disable_site_on_suspend",
+      "fieldtype": "Check",
+      "label": "Disable Tenant Site on Suspension",
+      "default": 0,
+      "description": "When enabled, tenant site maintenance mode is enabled instead of only disabling client users."
+    },
+    {
+      "fieldname": "notification_email_before_suspension",
+      "fieldtype": "Data",
+      "label": "Notification Email Before Suspension",
+      "description": "Optional address to notify before a tenant is suspended."
+    },
+    {
+      "fieldname": "enable_auto_user_creation",
+      "fieldtype": "Check",
+      "label": "Enable Auto User Creation",
+      "default": 1
+    },
+    {
+      "fieldname": "default_role",
+      "fieldtype": "Link",
+      "options": "Role",
+      "label": "Default Role",
+      "description": "Role assigned to newly provisioned HRMS users."
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ]
+}
